@@ -3,11 +3,8 @@
 A modern React app that renews your Spotify playlists with intelligent music recommendations.
 
 ## Features
-- 🎵 Browse all your Spotify playlists
-- 🔄 Renew playlists with similar tracks using Last.fm's collaborative filtering
-- ✨ Create new playlists or replace existing ones
-- 🎨 Beautiful Spotify-like UI
-- ⚡ Built with React + Vite for blazing fast performance
+- Browse all your Spotify playlists
+- Refresh playlists with similar tracks filtering
 
 ## Tech Stack
 - **React 18** - UI framework
