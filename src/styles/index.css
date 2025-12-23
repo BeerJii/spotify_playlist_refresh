@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Circular:wght@400;500;600;700;900&display=swap');
+
+:root {
+  color-scheme: dark;
+  --spotify-black: #000000;
+  --spotify-dark: #121212;
+  --spotify-darker: #181818;
+  --spotify-gray: #282828;
+  --spotify-light-gray: #535353;
+  --spotify-green: #1DB954;
+  --spotify-green-hover: #1ED760;
+  --spotify-white: #FFFFFF;
+  --spotify-text: #E0E0E0;
+  --spotify-text-muted: #B3B3B3;
+  --spotify-red: #E22134;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Circular', 'Spotify Circular', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background-color: var(--spotify-black);
+  color: var(--spotify-white);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+  background-clip: content-box;
+}
+
+@media (max-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+  }
+}

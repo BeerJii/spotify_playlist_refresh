@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(xcopy:*)",
+      "Bash(if not exist srcutils mkdir srcutils)",
+      "Bash(copy js*.js srcutils /Y:*)",
+      "Bash(yarn install)",
+      "Bash(yarn dev:*)",
+      "Bash(taskkill:*)",
+      "Bash(dir:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ]
+  },
+  "outputStyle": "default"
+}

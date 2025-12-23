@@ -1,0 +1,272 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #1a1a1a 0%, var(--spotify-black) 300px);
+}
+
+.main-content {
+  max-width: 1955px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+  width: 100%;
+  flex: 1;
+}
+
+.panel {
+  background-color: var(--spotify-darker);
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.panel-header h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  letter-spacing: -0.04em;
+  color: var(--spotify-white);
+}
+
+.panel-header p {
+  font-size: 14px;
+  color: var(--spotify-text-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.panel-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.chip {
+  background-color: rgba(29, 185, 84, 0.1);
+  color: var(--spotify-green);
+  padding: 6px 12px;
+  border-radius: 500px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--spotify-white);
+}
+
+input,
+select {
+  background-color: var(--spotify-gray);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--spotify-white);
+  padding: 12px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+input:hover,
+select:hover {
+  border-color: var(--spotify-light-gray);
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--spotify-white);
+  background-color: var(--spotify-light-gray);
+}
+
+input::placeholder {
+  color: var(--spotify-text-muted);
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+button {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  border-radius: 500px;
+  padding: 14px 32px;
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+button.primary {
+  background-color: var(--spotify-green);
+  color: var(--spotify-black);
+  box-shadow: 0 8px 24px rgba(29, 185, 84, 0.2);
+}
+
+button.primary:hover {
+  background-color: var(--spotify-green-hover);
+  transform: scale(1.04);
+}
+
+button.primary:active {
+  transform: scale(0.98);
+}
+
+button.primary:disabled {
+  background-color: var(--spotify-light-gray);
+  color: var(--spotify-text-muted);
+  cursor: not-allowed;
+  transform: none;
+}
+
+button.ghost {
+  background-color: transparent;
+  color: var(--spotify-white);
+  border: 1px solid var(--spotify-light-gray);
+}
+
+button.ghost:hover {
+  border-color: var(--spotify-white);
+  transform: scale(1.04);
+}
+
+.select {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--spotify-white);
+}
+
+.select input[type="number"],
+.select input[type="search"] {
+  min-width: 140px;
+}
+
+.status {
+  font-size: 14px;
+  color: var(--spotify-text-muted);
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 4px;
+}
+
+.status.error {
+  color: var(--spotify-red);
+  background-color: rgba(226, 33, 52, 0.1);
+}
+
+.status.success {
+  color: var(--spotify-green);
+  background-color: rgba(29, 185, 84, 0.1);
+}
+
+.placeholder {
+  color: var(--spotify-text-muted);
+  font-size: 14px;
+  padding: 24px;
+  text-align: center;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .main-content {
+    padding: 0 20px 60px;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+
+  .panel-header h2 {
+    font-size: 22px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .main-content {
+    padding: 0 16px 60px;
+  }
+
+  .panel {
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+
+  .panel-header {
+    margin-bottom: 16px;
+  }
+
+  .panel-header h2 {
+    font-size: 20px;
+  }
+
+  button {
+    padding: 12px 24px;
+    font-size: 13px;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .actions button {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  .main-content {
+    padding: 0 12px 48px;
+  }
+
+  .panel {
+    padding: 14px;
+    border-radius: 6px;
+  }
+
+  .panel-header h2 {
+    font-size: 18px;
+  }
+
+  input,
+  select {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}
