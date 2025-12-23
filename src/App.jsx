@@ -4,8 +4,10 @@ import AuthPanel from './components/AuthPanel'
 import PlaylistGrid from './components/PlaylistGrid'
 import MixPanel from './components/MixPanel'
 import Footer from './components/Footer'
+import OnboardingModal from './components/OnboardingModal'
 import { useSpotifyAuth } from './hooks/useSpotifyAuth'
 import { usePlaylistData } from './hooks/usePlaylistData'
+import useOnboarding from './hooks/useOnboarding'
 import './styles/App.css'
 
 function App() {
@@ -29,9 +31,28 @@ function App() {
     status
   } = usePlaylistData(isAuthenticated, accessToken)
 
+  const {
+    isOpen,
+    currentStep,
+    skipOnboarding,
+    nextStep,
+    prevStep,
+    completeOnboarding,
+    reopenOnboarding
+  } = useOnboarding()
+
   return (
     <div className="app">
-      <Header />
+      <OnboardingModal
+        isOpen={isOpen}
+        currentStep={currentStep}
+        onNext={nextStep}
+        onPrev={prevStep}
+        onSkip={skipOnboarding}
+        onComplete={completeOnboarding}
+      />
+
+      <Header onOpenGuide={reopenOnboarding} />
 
       <main className="main-content">
         <AuthPanel

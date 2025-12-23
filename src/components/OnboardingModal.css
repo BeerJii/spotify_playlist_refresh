@@ -1,0 +1,329 @@
+.onboarding-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.onboarding-modal {
+  background-color: var(--spotify-darker);
+  border-radius: 12px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-header {
+  padding: 24px 28px 20px;
+  border-bottom: 1px solid var(--spotify-gray);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.modal-header h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--spotify-white);
+  margin-bottom: 6px;
+}
+
+.step-indicator {
+  font-size: 13px;
+  color: var(--spotify-text-muted);
+  font-weight: 500;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: var(--spotify-text-muted);
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.close-btn:hover {
+  background-color: var(--spotify-gray);
+  color: var(--spotify-white);
+}
+
+.modal-body {
+  padding: 28px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.step-content {
+  color: var(--spotify-text);
+  line-height: 1.6;
+}
+
+.step-content p {
+  margin-bottom: 16px;
+  font-size: 15px;
+}
+
+.feature-list {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background-color: var(--spotify-gray);
+  border-radius: 8px;
+}
+
+.feature .icon {
+  font-size: 24px;
+}
+
+.feature span:last-child {
+  font-size: 15px;
+  color: var(--spotify-white);
+}
+
+.instruction-list {
+  margin: 20px 0;
+  padding-left: 24px;
+}
+
+.instruction-list li {
+  margin-bottom: 12px;
+  font-size: 15px;
+  color: var(--spotify-text);
+}
+
+.external-link {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 12px 24px;
+  background-color: var(--spotify-green);
+  color: var(--spotify-white);
+  text-decoration: none;
+  border-radius: 24px;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.external-link:hover {
+  background-color: var(--spotify-green-hover);
+}
+
+.info-box {
+  margin-top: 20px;
+  padding: 16px;
+  background-color: var(--spotify-gray);
+  border-left: 3px solid var(--spotify-green);
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--spotify-text);
+}
+
+.info-box.success {
+  border-left-color: var(--spotify-green);
+  background-color: rgba(29, 185, 84, 0.1);
+}
+
+.info-box strong {
+  color: var(--spotify-white);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.redirect-uri-box {
+  margin: 16px 0;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background-color: var(--spotify-black);
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid var(--spotify-gray);
+}
+
+.redirect-uri-box code {
+  flex: 1;
+  color: var(--spotify-green);
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  word-break: break-all;
+}
+
+.copy-btn {
+  background-color: var(--spotify-gray);
+  color: var(--spotify-white);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+}
+
+.copy-btn:hover {
+  background-color: var(--spotify-light-gray);
+}
+
+.modal-footer {
+  padding: 20px 28px 24px;
+  border-top: 1px solid var(--spotify-gray);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.progress-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--spotify-light-gray);
+  transition: all 0.3s;
+}
+
+.dot.active {
+  background-color: var(--spotify-green);
+  transform: scale(1.2);
+}
+
+.dot.completed {
+  background-color: var(--spotify-green);
+  opacity: 0.6;
+}
+
+.button-group {
+  display: flex;
+  gap: 12px;
+}
+
+.button-group button {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.button-group .primary {
+  background-color: var(--spotify-green);
+  color: var(--spotify-white);
+}
+
+.button-group .primary:hover {
+  background-color: var(--spotify-green-hover);
+  transform: scale(1.05);
+}
+
+.button-group .secondary {
+  background-color: transparent;
+  color: var(--spotify-white);
+  border: 1px solid var(--spotify-light-gray);
+}
+
+.button-group .secondary:hover {
+  border-color: var(--spotify-white);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .onboarding-modal {
+    max-height: 90vh;
+    margin: 10px;
+  }
+
+  .modal-header {
+    padding: 20px;
+  }
+
+  .modal-header h2 {
+    font-size: 20px;
+  }
+
+  .modal-body {
+    padding: 20px;
+  }
+
+  .modal-footer {
+    padding: 16px 20px 20px;
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .button-group {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .button-group button {
+    width: 100%;
+  }
+
+  .progress-dots {
+    justify-content: center;
+  }
+
+  .redirect-uri-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .copy-btn {
+    width: 100%;
+  }
+}
